@@ -1,12 +1,17 @@
 # ruff: noqa: F403, F405
 
+from importlib import import_module as _import_module
+from typing import TYPE_CHECKING as _TYPE_CHECKING
+
 from .admin_logs import *
 from .client import *
-from .data import *
 from .exceptions import *
 from .rcon import *
 from .responses import *
 from .sync import *
+
+if _TYPE_CHECKING:
+    from .data import *
 
 __all__ = (
     "AnyAdminLog",
@@ -249,3 +254,17 @@ __all__ = (
 
 # Don't forget to also bump in pyproject.toml
 __version__ = "2.1.1.1"
+
+
+def __getattr__(name: str) -> object:
+    data = _import_module(".data", __name__)
+    if name not in data.__all__:
+        msg = f"module {__name__!r} has no attribute {name!r}"
+        raise AttributeError(msg)
+    value = getattr(data, name)
+    globals()[name] = value
+    return value
+
+
+def __dir__() -> list[str]:
+    return sorted(set(globals()) | set(__all__))

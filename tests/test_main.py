@@ -11,6 +11,9 @@ def test_all_imports_explicitly_defined() -> None:
         for name, obj in vars(hllrcon).items()
         if not name.startswith("_") and not isinstance(obj, types.ModuleType)
     }
+    # hllrcon.data names are resolved lazily via module __getattr__, so they
+    # are not in vars(hllrcon) until first accessed.
+    expected.update(hllrcon.data.__all__)
 
     expected.add("__version__")
 
