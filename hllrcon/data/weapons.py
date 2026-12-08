@@ -491,6 +491,7 @@ class HLLWeapon(_Weapon[HLLFaction, "HLLVehicle"]):
             name="Hammer",
             vehicle_id=None,
             factions={
+                HLLFaction.GER,
                 HLLFaction.CW,
                 HLLFaction.B8A,
                 HLLFaction.CAN,
@@ -506,6 +507,19 @@ class HLLWeapon(_Weapon[HLLFaction, "HLLVehicle"]):
         return cls(
             id="KARABINER 98K",
             name="Karabiner 98k",
+            vehicle_id=None,
+            factions={HLLFaction.GER, HLLFaction.DAK},
+            type=WeaponType.BOLT_ACTION_RIFLE,
+            magnification=None,
+        )
+
+    @class_cached_property
+    @classmethod
+    def KARABINER_98K_W_SCHIESSBECHER(cls) -> "HLLWeapon":
+        """*KARABINER 98K W/ SCHIESSBECHER*"""
+        return cls(
+            id="KARABINER 98K W/ SCHIESSBECHER",
+            name="Karabiner 98k w/Schiessbecher",
             vehicle_id=None,
             factions={HLLFaction.GER, HLLFaction.DAK},
             type=WeaponType.BOLT_ACTION_RIFLE,
@@ -579,11 +593,24 @@ class HLLWeapon(_Weapon[HLLFaction, "HLLVehicle"]):
 
     @class_cached_property
     @classmethod
-    def M1903_SPRINGFIELD(cls) -> "HLLWeapon":
-        """*M1903 SPRINGFIELD*"""
+    def M1903A3_SPRINGFIELD(cls) -> "HLLWeapon":
+        """*M1903A3 SPRINGFIELD*"""
         return cls(
-            id="M1903 SPRINGFIELD",
-            name="M1903 Springfield",
+            id="M1903A3 SPRINGFIELD",
+            name="M1903A3 Springfield",
+            vehicle_id=None,
+            factions={HLLFaction.US},
+            type=WeaponType.BOLT_ACTION_RIFLE,
+            magnification=None,
+        )
+
+    @class_cached_property
+    @classmethod
+    def M1903A4_SPRINGFIELD(cls) -> "HLLWeapon":
+        """*M1903A4 SPRINGFIELD*"""
+        return cls(
+            id="M1903A4 SPRINGFIELD",
+            name="M1903A4 Springfield",
             vehicle_id=None,
             factions={HLLFaction.US},
             type=WeaponType.BOLT_ACTION_RIFLE,
@@ -670,6 +697,19 @@ class HLLWeapon(_Weapon[HLLFaction, "HLLVehicle"]):
 
     @class_cached_property
     @classmethod
+    def M1_GARAND_W_M7_RGL(cls) -> "HLLWeapon":
+        """*M1 GARAND W/ M7 RGL*"""
+        return cls(
+            id="M1 GARAND W/ M7 RGL",
+            name="M1 Garand w/M7 RGL",
+            vehicle_id=None,
+            factions={HLLFaction.US},
+            type=WeaponType.SEMI_AUTO_RIFLE,
+            magnification=None,
+        )
+
+    @class_cached_property
+    @classmethod
     def M24_STIELHANDGRANATE(cls) -> "HLLWeapon":
         """*M24 STIELHANDGRANATE*"""
         return cls(
@@ -741,7 +781,7 @@ class HLLWeapon(_Weapon[HLLFaction, "HLLVehicle"]):
             id="M43 STIELHANDGRANATE",
             name="M43 Stielhandgranate",
             vehicle_id=None,
-            factions={HLLFaction.GER, HLLFaction.DAK},
+            factions={HLLFaction.GER},
             type=WeaponType.GRENADE,
             magnification=None,
         )
@@ -1261,6 +1301,19 @@ class HLLWeapon(_Weapon[HLLFaction, "HLLVehicle"]):
 
     @class_cached_property
     @classmethod
+    def ROKS_2(cls) -> "HLLWeapon":
+        """*ROKS-2*"""
+        return cls(
+            id="ROKS-2",
+            name="ROKS-2",
+            vehicle_id=None,
+            factions={HLLFaction.SOV},
+            type=WeaponType.FLAMETHROWER,
+            magnification=None,
+        )
+
+    @class_cached_property
+    @classmethod
     def SATCHEL(cls) -> "HLLWeapon":
         """*SATCHEL*"""
         return cls(
@@ -1374,6 +1427,23 @@ class HLLWeapon(_Weapon[HLLFaction, "HLLVehicle"]):
         return cls(
             id="SMLE No.1 Mk III",
             name="SMLE Mk III",
+            vehicle_id=None,
+            factions={
+                HLLFaction.CW,
+                HLLFaction.B8A,
+                HLLFaction.CAN,
+            },
+            type=WeaponType.BOLT_ACTION_RIFLE,
+            magnification=None,
+        )
+
+    @class_cached_property
+    @classmethod
+    def SMLE_NO_1_MK_III_EY(cls) -> "HLLWeapon":
+        """*SMLE No.1 Mk III EY*"""
+        return cls(
+            id="SMLE No.1 Mk III EY",
+            name="SMLE Mk III w/Cup Discharger",
             vehicle_id=None,
             factions={
                 HLLFaction.CW,
@@ -4233,6 +4303,19 @@ class HLLVWeapon(_Weapon[HLLVFaction, "HLLVVehicle"]):
 
     @class_cached_property
     @classmethod
+    def ANTI_AIRCRAFT_WRENCH(cls) -> "HLLVWeapon":
+        """*Anti-Aircraft Wrench*"""
+        return cls(
+            id="Anti-Aircraft Wrench",
+            name="Wrench",
+            vehicle_id=None,
+            factions={HLLVFaction.NVA},
+            type=WeaponType.WRENCH,
+            magnification=None,
+        )
+
+    @class_cached_property
+    @classmethod
     def AN_M8_FLARE(cls) -> "HLLVWeapon":
         """*AN-M8 Flare*"""
         return cls(
@@ -4319,6 +4402,19 @@ class HLLVWeapon(_Weapon[HLLVFaction, "HLLVVehicle"]):
             vehicle_id=None,
             factions={HLLVFaction.NVA},
             type=WeaponType.AP_MINE,
+            magnification=None,
+        )
+
+    @class_cached_property
+    @classmethod
+    def F1_SMG(cls) -> "HLLVWeapon":
+        """*F1 SMG*"""
+        return cls(
+            id="F1 SMG",
+            name="F1",
+            vehicle_id=None,
+            factions={HLLVFaction.US},
+            type=WeaponType.SUBMACHINE_GUN,
             magnification=None,
         )
 
@@ -4415,6 +4511,19 @@ class HLLVWeapon(_Weapon[HLLVFaction, "HLLVVehicle"]):
 
     @class_cached_property
     @classmethod
+    def L1A1(cls) -> "HLLVWeapon":
+        """*L1A1*"""
+        return cls(
+            id="L1A1",
+            name="L1A1",
+            vehicle_id=None,
+            factions={HLLVFaction.US},
+            type=WeaponType.SEMI_AUTO_RIFLE,
+            magnification=None,
+        )
+
+    @class_cached_property
+    @classmethod
     def LIGHT_MORTAR(cls) -> "HLLVWeapon":
         """*Light Mortar*"""
         return cls(
@@ -4437,6 +4546,32 @@ class HLLVWeapon(_Weapon[HLLVFaction, "HLLVVehicle"]):
             factions={HLLVFaction.NVA},
             type=WeaponType.FLAMETHROWER,
             magnification=None,
+        )
+
+    @class_cached_property
+    @classmethod
+    def M14(cls) -> "HLLVWeapon":
+        """*M14*"""
+        return cls(
+            id="M14",
+            name="M14",
+            vehicle_id=None,
+            factions={HLLVFaction.US},
+            type=WeaponType.SEMI_AUTO_RIFLE,
+            magnification=None,
+        )
+
+    @class_cached_property
+    @classmethod
+    def M14_SCOPED(cls) -> "HLLVWeapon":
+        """*M14 Scoped*"""
+        return cls(
+            id="M14 Scoped",
+            name="M14 w/Scope",
+            vehicle_id=None,
+            factions={HLLVFaction.US},
+            type=WeaponType.SEMI_AUTO_RIFLE,
+            magnification=4,
         )
 
     @class_cached_property
@@ -4472,6 +4607,19 @@ class HLLVWeapon(_Weapon[HLLVFaction, "HLLVVehicle"]):
         return cls(
             id="M16A1-M203",
             name="M16A1 w/M203",
+            vehicle_id=None,
+            factions={HLLVFaction.US},
+            type=WeaponType.ASSAULT_RIFLE,
+            magnification=None,
+        )
+
+    @class_cached_property
+    @classmethod
+    def M16A1___30_ROUNDS(cls) -> "HLLVWeapon":
+        """*M16A1 - 30 Rounds*"""
+        return cls(
+            id="M16A1 - 30 Rounds",
+            name="M16A1 w/30 mag",
             vehicle_id=None,
             factions={HLLVFaction.US},
             type=WeaponType.ASSAULT_RIFLE,
@@ -4527,6 +4675,19 @@ class HLLVWeapon(_Weapon[HLLVFaction, "HLLVVehicle"]):
             vehicle_id=None,
             factions={HLLVFaction.US},
             type=WeaponType.PISTOL,
+            magnification=None,
+        )
+
+    @class_cached_property
+    @classmethod
+    def M1A1_THOMPSON(cls) -> "HLLVWeapon":
+        """*M1A1 Thompson*"""
+        return cls(
+            id="M1A1 Thompson",
+            name="M1A1 Thompson",
+            vehicle_id=None,
+            factions={HLLVFaction.US},
+            type=WeaponType.SUBMACHINE_GUN,
             magnification=None,
         )
 
@@ -4649,6 +4810,19 @@ class HLLVWeapon(_Weapon[HLLVFaction, "HLLVVehicle"]):
 
     @class_cached_property
     @classmethod
+    def MAT_49(cls) -> "HLLVWeapon":
+        """*Mat-49*"""
+        return cls(
+            id="Mat-49",
+            name="MAT-49",
+            vehicle_id=None,
+            factions={HLLVFaction.NVA},
+            type=WeaponType.SUBMACHINE_GUN,
+            magnification=None,
+        )
+
+    @class_cached_property
+    @classmethod
     def MEDICAL_SUPPLIES(cls) -> "HLLVWeapon":
         """*Medical Supplies*"""
         return cls(
@@ -4670,6 +4844,19 @@ class HLLVWeapon(_Weapon[HLLVFaction, "HLLVVehicle"]):
             vehicle_id=None,
             factions={HLLVFaction.US},
             type=WeaponType.SHOTGUN,
+            magnification=None,
+        )
+
+    @class_cached_property
+    @classmethod
+    def MORTAR_WRENCH(cls) -> "HLLVWeapon":
+        """*Mortar Wrench*"""
+        return cls(
+            id="Mortar Wrench",
+            name="Wrench",
+            vehicle_id=None,
+            factions={HLLVFaction.NVA},
+            type=WeaponType.WRENCH,
             magnification=None,
         )
 
@@ -4753,6 +4940,32 @@ class HLLVWeapon(_Weapon[HLLVFaction, "HLLVVehicle"]):
 
     @class_cached_property
     @classmethod
+    def SKS_BAYONET(cls) -> "HLLVWeapon":
+        """*SKS Bayonet*"""
+        return cls(
+            id="SKS Bayonet",
+            name="SKS w/Bayonet",
+            vehicle_id=None,
+            factions={HLLVFaction.NVA},
+            type=WeaponType.SEMI_AUTO_RIFLE,
+            magnification=None,
+        )
+
+    @class_cached_property
+    @classmethod
+    def STONER_63_AR(cls) -> "HLLVWeapon":
+        """*Stoner 63 AR*"""
+        return cls(
+            id="Stoner 63 AR",
+            name="Stoner 63 (AR)",
+            vehicle_id=None,
+            factions={HLLVFaction.US},
+            type=WeaponType.ASSAULT_RIFLE,
+            magnification=None,
+        )
+
+    @class_cached_property
+    @classmethod
     def SUPPLIES(cls) -> "HLLVWeapon":
         """*Supplies*"""
         return cls(
@@ -4762,6 +4975,19 @@ class HLLVWeapon(_Weapon[HLLVFaction, "HLLVVehicle"]):
             factions={HLLVFaction.US, HLLVFaction.NVA},
             type=WeaponType.SUPPLIES,
             magnification=None,
+        )
+
+    @class_cached_property
+    @classmethod
+    def SVD_DRAGUNOV(cls) -> "HLLVWeapon":
+        """*SVD Dragunov*"""
+        return cls(
+            id="SVD Dragunov",
+            name="SVD",
+            vehicle_id=None,
+            factions={HLLVFaction.NVA},
+            type=WeaponType.SEMI_AUTO_RIFLE,
+            magnification=4,
         )
 
     @class_cached_property
@@ -4822,7 +5048,7 @@ class HLLVWeapon(_Weapon[HLLVFaction, "HLLVVehicle"]):
         """*Type 53 PU*"""
         return cls(
             id="Type 53 PU",
-            name="Type 53",
+            name="Type 53 w/Scope",
             vehicle_id=None,
             factions={HLLVFaction.NVA},
             type=WeaponType.BOLT_ACTION_RIFLE,

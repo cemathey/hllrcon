@@ -183,6 +183,9 @@ with root_path_ctx(HLLV_METADATA_PATH):
     HLLV_ANTI_AIR_DIR = Path("HLLVietnam/Content/_WFL/Blueprints/Weapons/AntiAircraft")
     HLLV_ARTILLERY_FACTIONS: dict[Path, set[AnyFaction]] = {
         HLLV_MORTARS_DIR / "US/BP_Mortar_US_M29.json": {HLLVFaction.US},
+        HLLV_MORTARS_DIR / "US/ANZAC_Mortar/BP_Mortar_ANZAC_L16A1.json": {
+            HLLVFaction.US,
+        },
         HLLV_MORTARS_DIR / "BP_Mortar_NVA_Type67.json": {HLLVFaction.NVA},
         HLLV_ANTI_AIR_DIR / "BP_DeployableAAGun.json": {HLLVFaction.NVA},
     }
@@ -212,7 +215,9 @@ class VehicleWeaponAmmoType(StrEnum):
         if shell_type in (EShellType.SMOKE, EShellType.MAX):
             return cls.SMOKE
 
-        if projectile.type in ("BP_Heavy_Shell_C", "BP_ATGun_Shell_C"):
+        if projectile.type == "BP_Heavy_Shell_C" or projectile.type.endswith(
+            "_ATGun_Shell_C",
+        ):
             return cls.AP
         if projectile.type in (
             "BP_HE_Heavy_Shell_C",
@@ -575,7 +580,8 @@ class VehicleExtractor(ABC, Generic[HLLVehiclePropT_co]):
             if not ammo_type:
                 ammo_type = VehicleWeaponAmmoType.AP
                 logger.error(
-                    "Cannot determine ammo type for source %s",
+                    "Cannot determine ammo type for source (%s) %s",
+                    weapon_data.name,
                     ammo_source,
                 )
 

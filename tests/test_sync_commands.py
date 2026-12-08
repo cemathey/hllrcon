@@ -1019,7 +1019,7 @@ class TestCommands:
         self.stub(
             "AddVip",
             2,
-            {"PlayerId": player_id, "Comment": description},
+            {"PlayerId": player_id, "Description": description},
         ).add_vip(player_id, description)
 
     def test_commands_remove_vip(self) -> None:
@@ -1250,6 +1250,15 @@ class TestHLLCommands(TestCommands):
             ),
         ).get_players()
 
+    def test_commands_add_vip(self) -> None:
+        player_id = "vip123"
+        description = "desc"
+        self.stub(
+            "AddVip",
+            2,
+            {"PlayerId": player_id, "Comment": description},
+        ).add_vip(player_id, description)
+
 
 class TestHLLVCommands(TestCommands):
     stub: ClassVar[type[HLLVSyncRconCommandsStub]] = HLLVSyncRconCommandsStub
@@ -1259,8 +1268,8 @@ class TestHLLVCommands(TestCommands):
         sector1 = 0
         sector2 = 1
         sector3 = 2
-        sector4 = layer.sectors[3].capture_zones[1].strongpoint.id
-        sector5 = layer.sectors[4].capture_zones[0].strongpoint.id
+        sector4 = layer.layout.sectors[3].objectives[1].id
+        sector5 = layer.layout.sectors[4].objectives[0].id
 
         self.stub(
             "SetSectorLayout",

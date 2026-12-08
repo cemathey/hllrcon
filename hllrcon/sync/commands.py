@@ -108,8 +108,8 @@ P = ParamSpec("P")
 T = TypeVar("T")
 ModelT = TypeVar("ModelT", bound=BaseModel)
 
-_GameModeLiteral: TypeAlias = Literal["Warfare", "Offensive", "Conquest", "Skirmish"]
-HLLGameModeLiteral: TypeAlias = _GameModeLiteral
+_GameModeLiteral: TypeAlias = Literal["Warfare", "Offensive", "Conquest"]
+HLLGameModeLiteral: TypeAlias = _GameModeLiteral | Literal["Skirmish"]
 HLLVGameModeLiteral: TypeAlias = _GameModeLiteral | Literal["Domination"]
 GameModeLiteral: TypeAlias = HLLGameModeLiteral | HLLVGameModeLiteral
 
@@ -1390,7 +1390,7 @@ class _SyncRconCommands(ABC):
             2,
             {
                 "PlayerId": player_id,
-                "Comment": description,
+                "Description": description,
             },
         )
 
@@ -1752,6 +1752,27 @@ class HLLSyncRconCommands(_SyncRconCommands):
     def get_vote_kick_thresholds(self) -> str:
         return self._get_vote_kick_thresholds()
 
+    @override
+    def add_vip(self, player_id: str, description: str) -> None:
+        """Add a player to the VIP list.
+
+        Parameters
+        ----------
+        player_id : str
+            The ID of the player to add as a VIP.
+        description : str
+            A description of the VIP. This is usually the name of the player.
+
+        """
+        self.execute(
+            "AddVip",
+            2,
+            {
+                "PlayerId": player_id,
+                "Comment": description,
+            },
+        )
+
     if TYPE_CHECKING:
 
         @override
@@ -1793,7 +1814,7 @@ class HLLSyncRconCommands(_SyncRconCommands):
 
 
 class HLLVSyncRconCommands(_SyncRconCommands):
-    __min_server_version__: ClassVar[int] = 0
+    __min_server_version__: ClassVar[int] = 1167904
     """The minimum supported game server version (build revision). This is the minimum
     version that is required for the library to be fully functional. No guarantees can
     be made about future versions.
@@ -1854,8 +1875,8 @@ class HLLVSyncRconCommands(_SyncRconCommands):
                     map_id if isinstance(map_id, AnyLayer) else HLLVLayer.by_id(map_id)
                 )
 
-                for j, capture_zone in enumerate(layer.sectors[i - 1].capture_zones):
-                    if capture_zone.strongpoint.id == sector:
+                for j, objective in enumerate(layer.layout.sectors[i - 1].objectives):
+                    if objective.id.lower() == sector.lower():
                         sectors.append(j)
                         break
                 else:

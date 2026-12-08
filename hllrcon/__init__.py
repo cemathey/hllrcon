@@ -1,7 +1,7 @@
 # ruff: noqa: F403, F405
 
-from importlib import import_module
-from typing import TYPE_CHECKING
+from importlib import import_module as _import_module
+from typing import TYPE_CHECKING as _TYPE_CHECKING
 
 from .admin_logs import *
 from .client import *
@@ -10,8 +10,8 @@ from .rcon import *
 from .responses import *
 from .sync import *
 
-if TYPE_CHECKING:
-    from .data import *  # noqa: F401
+if _TYPE_CHECKING:
+    from .data import *
 
 __all__ = (
     "AnyAdminLog",
@@ -49,6 +49,7 @@ __all__ = (
     "AnyGetVoteKickThresholdsResponse",
     "AnyGetVoteKickThresholdsResponseEntry",
     "AnyLayer",
+    "AnyLayout",
     "AnyMap",
     "AnyMatchEndAdminLog",
     "AnyMatchStartAdminLog",
@@ -80,7 +81,6 @@ __all__ = (
     "AnyVoteKickStartAdminLog",
     "AnyVoteKickVoteAdminLog",
     "AnyWeapon",
-    "CaptureZone",
     "CardinalDirection",
     "ForceMode",
     "GameModeScale",
@@ -120,6 +120,7 @@ __all__ = (
     "HLLGetVoteKickThresholdsResponse",
     "HLLGetVoteKickThresholdsResponseEntry",
     "HLLLayer",
+    "HLLLayout",
     "HLLLoadout",
     "HLLLoadoutId",
     "HLLLoadoutItem",
@@ -183,6 +184,7 @@ __all__ = (
     "HLLVGetVoteKickThresholdsResponse",
     "HLLVGetVoteKickThresholdsResponseEntry",
     "HLLVLayer",
+    "HLLVLayout",
     "HLLVLoadoutItem",
     "HLLVMap",
     "HLLVMatchEndAdminLog",
@@ -223,6 +225,8 @@ __all__ = (
     "HLLVoteKickStartAdminLog",
     "HLLVoteKickVoteAdminLog",
     "HLLWeapon",
+    "HardCaptureZone",
+    "Objective",
     "Orientation",
     "RconAuthError",
     "RconCommandError",
@@ -235,30 +239,25 @@ __all__ = (
     "Response",
     "RoleType",
     "Sector",
-    "Strongpoint",
+    "SoftCaptureZone",
     "TimeOfDay",
     "UnrecognizedAdminLog",
     "VehicleSeatType",
-    "VehicleSeatType",
-    "VehicleType",
-    "VehicleType",
     "VehicleType",
     "VoteKickReason",
     "VoteKickResult",
     "VoteKickVoteType",
-    "WeaponType",
-    "WeaponType",
     "WeaponType",
     "Weather",
     "__version__",
 )
 
 # Don't forget to also bump in pyproject.toml
-__version__ = "2.0.0.3"
+__version__ = "2.1.0.0"
 
 
 def __getattr__(name: str) -> object:
-    data = import_module(".data", __name__)
+    data = _import_module(".data", __name__)
     if name not in data.__all__:
         msg = f"module {__name__!r} has no attribute {name!r}"
         raise AttributeError(msg)
